@@ -29,5 +29,11 @@ public static class TicketEndpoints
             await mailer.SendAsync(request.To, subject, body);
             return Results.Ok(new { sent = true });
         });
+
+        app.MapPost("/tickets/surveys", async (SurveySender surveys) =>
+        {
+            var (sent, failed) = await surveys.SendPendingAsync();
+            return Results.Ok(new { sent, failed });
+        });
     }
 }

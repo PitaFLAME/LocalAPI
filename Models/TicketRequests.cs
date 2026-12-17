@@ -19,3 +19,8 @@ public record MessageRequest(
     [Required, StringLength(80)] string Name,
     [Required, RegularExpression(@"^[^\r\n]*$")] string CaseNumber,
     [Required, StringLength(5000)] string Message);
+
+public record SurveyRequest(
+    [Required, EmailAddress] string To,
+    [Required, StringLength(80)] string Name,
+    [Required, RegularExpression(@"^[^\r\n]*$")] string CaseNumber);

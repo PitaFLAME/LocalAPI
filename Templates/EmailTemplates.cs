@@ -37,4 +37,14 @@ public static class EmailTemplates
 
         Regards,
         """);
+
+    public static (string Subject, string Body) Survey(SurveyRequest r) => (
+        $"{r.CaseNumber} - How did we do?",
+        $"""
+        Hi {r.Name},
+
+        Your Support Ticket {r.CaseNumber} has been closed.  How did we do?  Reply to this email with a rating from 1 to 5, plus any comments.
+
+        Regards,
+        """);
 }
