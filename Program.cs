@@ -6,6 +6,7 @@ DotNetEnv.Env.Load();
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton<Mailer>();
 builder.Services.AddSingleton<TicketCounter>();
+builder.Services.AddSingleton<AssignmentScheduler>();
 builder.Services.AddValidation();
 
 var app = builder.Build();

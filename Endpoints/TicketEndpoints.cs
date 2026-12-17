@@ -8,11 +8,12 @@ public static class TicketEndpoints
 {
     public static void MapTicketEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapPost("/tickets/newticket", async (TicketCreatedRequest request, Mailer mailer, TicketCounter counter) =>
+        app.MapPost("/tickets/newticket", async (TicketCreatedRequest request, Mailer mailer, TicketCounter counter, AssignmentScheduler assignments) =>
         {
-            var caseNumber = counter.Next().ToString();
+            var caseNumber = counter.Next().ToString("D8");
             var (subject, body) = EmailTemplates.Created(request, caseNumber);
             await mailer.SendAsync(request.To, subject, body);
+            assignments.Schedule(request.To, request.Name, caseNumber);
             return Results.Ok(new { sent = true, caseNumber });
         });
 
