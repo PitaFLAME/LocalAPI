@@ -8,11 +8,14 @@ builder.Services.AddSingleton<Mailer>();
 builder.Services.AddSingleton<TicketCounter>();
 builder.Services.AddSingleton<AssignmentScheduler>();
 builder.Services.AddSingleton<SurveySender>();
+builder.Services.AddApiDocs();
 builder.Services.AddValidation();
 
 var app = builder.Build();
 
 app.MapHealthEndpoints();
+app.MapOpenApi();
+app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "LocalAPI"));
 
 var apiKey = app.Configuration["Api:Key"];
 if (string.IsNullOrEmpty(apiKey)) throw new InvalidOperationException("Api:Key is not set");
