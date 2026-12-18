@@ -11,6 +11,7 @@ builder.Services.AddSingleton<Mailer>();
 builder.Services.AddSingleton<TicketCounter>();
 builder.Services.AddSingleton<AssignmentScheduler>();
 builder.Services.AddSingleton<SurveySender>();
+builder.Services.AddSingleton<Transcriber>();
 builder.Services.AddApiDocs();
 builder.Services.AddValidation();
 
@@ -29,5 +30,6 @@ var secured = app.MapGroup("").AddEndpointFilter(async (context, next) =>
         : Results.Unauthorized());
 
 secured.MapTicketEndpoints();
+secured.MapAudioEndpoints()
    
 app.Run();
