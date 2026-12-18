@@ -30,6 +30,6 @@ var secured = app.MapGroup("").AddEndpointFilter(async (context, next) =>
         : Results.Unauthorized());
 
 secured.MapTicketEndpoints();
-secured.MapAudioEndpoints()
+secured.MapAudioEndpoints();
    
 app.Run();
