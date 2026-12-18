@@ -46,6 +46,9 @@ public static class AudioEndpoints
             if (transcript.Length == 0)
                 return Results.UnprocessableEntity(new { error = "No speech detected" });
 
+            var line = $"{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss} UTC\t{transcript.ReplaceLineEndings(" ")}{Environment.NewLine}";
+            await File.AppendAllTextAsync(Path.Combine(env.ContentRootPath, "data", "transcripts.txt"), line, ct);
+
             return Results.Ok(new { transcript });
         });
     }
